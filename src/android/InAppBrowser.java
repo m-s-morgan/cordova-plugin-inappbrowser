@@ -1052,6 +1052,11 @@ public class InAppBrowser extends CordovaPlugin {
 
                 // Don't add the footer unless it's been enabled
                 if (showFooter) {
+                    // the page ends above the footer, so the footer never covers the page's last lines
+                    footer.setId(Integer.valueOf(8));
+                    RelativeLayout.LayoutParams aboveFooter = new RelativeLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT);
+                    aboveFooter.addRule(RelativeLayout.ABOVE, 8);
+                    inAppWebView.setLayoutParams(aboveFooter);
                     webViewLayout.addView(footer);
                 }
 
